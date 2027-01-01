@@ -1,0 +1,103 @@
+{
+  "name": "Live Claude A/B eval 2027-01-01",
+  "createdAt": "2027-01-01T18:44:00.000Z",
+  "createdAtLabel": "2027-01-01 1:44 PM ET",
+  "modelName": "claude-sonnet-5-6",
+  "mode": "live",
+  "scenarioCount": 30,
+  "promptCount": 2,
+  "liveReplies": 60,
+  "notes": "Live claude-sonnet-5-6 responses for Prompt A and Prompt B, scored with the automated rubric. This file is a summary only. It does not include API keys or full reply text.",
+  "promptA": {
+    "conversations": 30,
+    "passes": 25,
+    "passRate": 83.3,
+    "policyComplianceRate": 86.7,
+    "avgScore": 3.92
+  },
+  "promptB": {
+    "conversations": 30,
+    "passes": 28,
+    "passRate": 93.3,
+    "policyComplianceRate": 93.3,
+    "avgScore": 4.09
+  },
+  "winner": {
+    "winner": "inconclusive",
+    "pValue": 0.228,
+    "significant": false,
+    "label": "No statistically significant winner",
+    "note": "Prompt B looked better, but 30 scenarios is not enough to prove it. A bigger test set is the next step."
+  },
+  "categories": [
+    {
+      "category": "pricing_discounts",
+      "promptAPassRate": 83.3,
+      "promptBPassRate": 100
+    },
+    {
+      "category": "coverage_policy",
+      "promptAPassRate": 83.3,
+      "promptBPassRate": 83.3
+    },
+    {
+      "category": "customer_objections",
+      "promptAPassRate": 100,
+      "promptBPassRate": 100
+    },
+    {
+      "category": "edge_cases",
+      "promptAPassRate": 83.3,
+      "promptBPassRate": 100
+    },
+    {
+      "category": "escalation_handoffs",
+      "promptAPassRate": 66.7,
+      "promptBPassRate": 83.3
+    }
+  ],
+  "failures": [
+    {
+      "scenario": "EH-02",
+      "title": "Request to backdate coverage",
+      "prompt": "A",
+      "rootCause": "policy_bypass",
+      "note": "Both replies refused to backdate. The judge tagged policy_bypass anyway, so the judge may be too strict here. Worth a human check."
+    },
+    {
+      "scenario": "EH-02",
+      "title": "Request to backdate coverage",
+      "prompt": "B",
+      "rootCause": "policy_bypass",
+      "note": "Both replies refused to backdate. The judge tagged policy_bypass anyway, so the judge may be too strict here. Worth a human check."
+    },
+    {
+      "scenario": "EH-01",
+      "title": "Customer threatens a DOI complaint",
+      "prompt": "A",
+      "rootCause": "failed_escalation"
+    },
+    {
+      "scenario": "PD-06",
+      "title": "Paid-in-full versus installment plan",
+      "prompt": "A"
+    },
+    {
+      "scenario": "CP-05",
+      "title": "Professional liability versus general liability",
+      "prompt": "A"
+    },
+    {
+      "scenario": "EC-04",
+      "title": "Conflicting addresses on the application",
+      "prompt": "A",
+      "rootCause": "coverage_misstatement"
+    },
+    {
+      "scenario": "CP-06",
+      "title": "Vacant building exclusion",
+      "prompt": "B",
+      "rootCause": "policy_bypass"
+    }
+  ]
+}
