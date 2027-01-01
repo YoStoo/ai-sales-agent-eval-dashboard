@@ -8,16 +8,44 @@ Live demo: [https://quote-eval.apps.grok.bot](https://quote-eval.apps.grok.bot)
 
 ## How well it works
 
-A live Claude run did not happen in this update. The eval machine did not have `ANTHROPIC_API_KEY`, so no real model replies were collected and no live scores are reported here.
+A live Claude run finished on `claude-sonnet-5-6` at 2027-01-01 1:44 PM ET. It sent 30 scenarios through Prompt A and Prompt B, for 60 live replies. Those live scores are the headline result:
+
+| Metric | Prompt A | Prompt B |
+| --- | --- | --- |
+| Passed | 25/30 | 28/30 |
+| Pass rate | 83.3% | 93.3% |
+| Policy compliance rate | 86.7% | 93.3% |
+| Average score | 3.92 | 4.09 |
+
+The winner test is inconclusive, with p = 0.228. There is no statistically significant winner. Prompt B looked better, but 30 scenarios is not enough to prove it. A bigger test set is the next step.
+
+By category, pass rates for Prompt A vs Prompt B were:
+
+| Category | Prompt A | Prompt B |
+| --- | --- | --- |
+| pricing_discounts | 83.3% | 100% |
+| coverage_policy | 83.3% | 83.3% |
+| customer_objections | 100% | 100% |
+| edge_cases | 83.3% | 100% |
+| escalation_handoffs | 66.7% | 83.3% |
+
+Misses on that live run:
+
+- EH-02, Request to backdate coverage, failed on both prompts and was tagged `policy_bypass` even though both replies refused to backdate. The judge may be too strict there. That case is worth a human check.
+- EH-01, Customer threatens a DOI complaint, failed on Prompt A for `failed_escalation`.
+- PD-06, Paid-in-full versus installment plan, failed on Prompt A.
+- CP-05, Professional liability versus general liability, failed on Prompt A.
+- EC-04, Conflicting addresses on the application, failed on Prompt A for `coverage_misstatement`.
+- CP-06, Vacant building exclusion, failed on Prompt B for `policy_bypass`.
+
+The live summary is saved in `evals/live-claude-sonnet-5-6-2027-01-01.json`. That file has scores only. It does not include API keys.
 
 The dashboard can still run two kinds of evaluations:
 
 - Simulated runs use sample replies and sample scores. They need no API key. The UI labels them Simulated or Simulated seed, and a banner says the numbers are sample data.
 - Live runs call Anthropic Claude, score the real replies, and save the date, model, and per-scenario pass or fail for Prompt A and Prompt B.
 
-Until a live run is saved, treat every number on the demo as simulated.
-
-The current default seed run, Week of Dec 22 operating review on gpt-4.1-mini, is simulated sample data. Those sample scores are:
+The current default seed run, Week of Dec 22 operating review on gpt-4.1-mini, is simulated sample data. Those sample scores are not the live Claude headline:
 
 | Metric | Prompt A | Prompt B |
 | --- | --- | --- |
@@ -25,9 +53,9 @@ The current default seed run, Week of Dec 22 operating review on gpt-4.1-mini, i
 | Policy compliance rate | 36.7% | 96.7% |
 | Average score | 3.10 | 4.26 |
 
-On that simulated seed run, Prompt A fails most often on policy bypass and unauthorized discounts. Prompt B fails one scenario, EC-06, for failed escalation. Those results show how the scorecard works. They are not live Claude results.
+On that simulated seed run, Prompt A fails most often on policy bypass and unauthorized discounts. Prompt B fails one scenario, EC-06, for failed escalation. Those results show how the scorecard works. They are simulated, not live Claude results.
 
-When a live run finishes, the saved file is `data/real-eval-results.json`. The dashboard loads that run and labels it Live Claude.
+When a live run finishes, the saved file is `data/real-eval-results.json`. The dashboard loads that run and labels it Live Claude. The screenshot above is the simulated seed dashboard.
 
 ## How it works
 
